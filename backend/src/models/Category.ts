@@ -1,0 +1,39 @@
+// Este archivo define el modelo y esquema MongoDB de las categorias de productos.
+
+import mongoose, { Schema, Document } from "mongoose";
+
+export interface ICategory extends Document {
+  name: string;
+  slug: string;
+  description?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const categorySchema = new Schema<ICategory>(
+  {
+    name: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+    },
+    description: {
+      type: String,
+      default: "",
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+const Category = mongoose.model<ICategory>("Category", categorySchema);
+
+export default Category;

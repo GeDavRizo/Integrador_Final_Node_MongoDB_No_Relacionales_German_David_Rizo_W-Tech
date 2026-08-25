@@ -1,0 +1,41 @@
+/*
+  Descripción: Funciones para llamadas relacionadas con el usuario usando Axios.
+  Funciones:
+    - createUser
+    - loginUser
+  Requiere:
+    - Axios para llamadas HTTP
+    - Módulos locales del proyecto
+*/
+
+import axios from "axios";
+import { BASE_URL } from "../utils";
+
+export const createUser = async (nombre, email, password) => {
+  try {
+    await axios.post(`${BASE_URL}/auth/register`, {
+      nombre,
+      email,
+      password,
+    });
+    const user = await loginUser(email, password);
+    return user;
+  } catch (error) {
+    return alert(error.response.data.errors[0].msg);
+  }
+};
+
+// Función para iniciar sesión de usuario, plantilla para futuras implementaciones de login con Axios. Actualmente no se utiliza en el proyecto, ya que el login se maneja directamente en el AuthContext.!!
+export const loginUser = async (email, password) => {
+  try {
+    const response = await axios.post(`${BASE_URL}/auth/login`, {
+      email,
+      password,
+    });
+    return response.data;
+  } catch (error) {
+    console.log(error);
+    return alert(error.response.data.msg);
+  }
+};
+

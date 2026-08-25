@@ -1,0 +1,403 @@
+{
+  "info": {
+    "name": "W-Tech_API_GeDavDev",
+    "description": "Colección de pruebas para W-Tech_API_GeDavDev. Selecciona el entorno W-Tech_API_GeDavDev - Local antes de ejecutar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Salud",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - Autenticación",
+      "item": [
+        {
+          "name": "Registrar usuario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Prueba\",\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
+            },
+            "url": "{{apiUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Verificar usuario",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"verificationCode\": \"{{verificationCode}}\"\n}"
+            },
+            "url": "{{apiUrl}}/auth/verify"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) pm.environment.set('token', json.token);",
+                  "if (json.usuario?.id) pm.environment.set('userId', json.usuario.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Iniciar sesión",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
+            },
+            "url": "{{apiUrl}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) pm.environment.set('token', json.token);",
+                  "if (json.usuario?.id) pm.environment.set('userId', json.usuario.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener mi perfil",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/auth/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Usuarios y administración",
+      "item": [
+        {
+          "name": "Actualizar mi perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Actualizado\",\n  \"surname\": \"Apellido\",\n  \"age\": 30\n}"
+            },
+            "url": "{{apiUrl}}/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Resumen admin",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/users/admin/overview"
+          }
+        },
+        {
+          "name": "Listar usuarios (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/users"
+          }
+        },
+        {
+          "name": "Obtener usuario (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Eliminar usuario (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Catálogo y carrito",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apiUrl}}/products"
+          }
+        },
+        {
+          "name": "Obtener producto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apiUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"Smart Sneakers\",\n  \"category\": \"calzado\",\n  \"price\": 0.2,\n  \"currency\": \"eTH\",\n  \"image\": \"/assets/img/sneakers.png\",\n  \"description\": \"Zapatillas con sensores de presión biométrica y conectividad Bluetooth 5.0.\",\n  \"stock\": 10,\n  \"featured\": false,\n  \"gradient\": \"card-grad-1\"\n}"
+            },
+            "url": "{{apiUrl}}/products"
+          }
+        },
+        {
+          "name": "Actualizar producto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 0.25,\n  \"currency\": \"eTH\",\n  \"stock\": 8\n}"
+            },
+            "url": "{{apiUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{apiUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Listar categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apiUrl}}/categories"
+          }
+        },
+        {
+          "name": "Obtener categoría",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apiUrl}}/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Crear categoría",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Calzado\",\n  \"slug\": \"calzado\",\n  \"description\": \"Productos de calzado inteligente\"\n}"
+            },
+            "url": "{{apiUrl}}/categories"
+          }
+        },
+        {
+          "name": "Actualizar categoría",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Categoría actualizada\",\n  \"slug\": \"categoria-actualizada\",\n  \"description\": \"Categoría modificada para pruebas\"\n}"
+            },
+            "url": "{{apiUrl}}/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Eliminar categoría",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{apiUrl}}/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Ver carrito",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{apiUrl}}/cart"
+          }
+        },
+        {
+          "name": "Agregar producto al carrito",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 1\n}"
+            },
+            "url": "{{apiUrl}}/cart/add"
+          }
+        },
+        {
+          "name": "Actualizar carrito",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 2\n}"
+            },
+            "url": "{{apiUrl}}/cart/update"
+          }
+        },
+        {
+          "name": "Quitar producto del carrito",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{apiUrl}}/cart/remove/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Órdenes",
+      "item": [
+        {
+          "name": "Listar mis órdenes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/orders"
+          }
+        },
+        {
+          "name": "Obtener mi orden",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Crear orden",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderNumber\": \"WT-POSTMAN-001\",\n  \"subtotal\": 99.99,\n  \"shippingCost\": 10,\n  \"total\": 109.99,\n  \"paymentMethod\": \"card\",\n  \"items\": [{\n    \"productId\": 1,\n    \"name\": \"Smart Sneakers\",\n    \"price\": 99.99,\n    \"quantity\": 1\n  }],\n  \"shippingDetails\": {\n    \"name\": \"Usuario Prueba\",\n    \"email\": \"{{userEmail}}\",\n    \"cellphone\": \"1122334455\",\n    \"location\": \"CABA\",\n    \"address\": \"Av. Siempre Viva 123\",\n    \"city\": \"Buenos Aires\",\n    \"postalCode\": \"1000\",\n    \"country\": \"Argentina\"\n  }\n}"
+            },
+            "url": "{{apiUrl}}/orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data?._id) pm.environment.set('orderId', json.data._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar todas las órdenes (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{apiUrl}}/orders/admin"
+          }
+        },
+        {
+          "name": "Actualizar estado de orden (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"processing\"\n}"
+            },
+            "url": "{{apiUrl}}/orders/{{orderId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Contacto",
+      "item": [
+        {
+          "name": "Enviar contacto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario\",\n  \"apellido\": \"Prueba\",\n  \"email\": \"{{userEmail}}\",\n  \"telefono\": \"1122334455\",\n  \"asunto\": \"Consulta desde Postman\",\n  \"mensaje\": \"Mensaje de prueba para W-Tech_API_GeDavDev.\"\n}"
+            },
+            "url": "{{apiUrl}}/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Issues",
+      "item": [
+        {
+          "name": "Crear issue (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Problema de prueba\",\n  \"description\": \"Descripción del problema detectado en W-Tech\",\n  \"priority\": 1\n}"
+            },
+            "url": "{{apiUrl}}/issues"
+          }
+        }
+      ]
+    }
+  ]
+}
