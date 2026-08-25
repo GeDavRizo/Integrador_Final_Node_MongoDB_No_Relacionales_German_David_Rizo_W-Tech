@@ -29,6 +29,8 @@ Al iniciar, el frontend consulta productos y categorías en la API. Si la API no
 ```text
 .
 ├── backend/
+│   ├── api/index.ts
+│   ├── vercel.json
 │   ├── src/
 │   │   ├── controllers/
 │   │   ├── database/
@@ -164,5 +166,27 @@ Estados válidos: `pending`, `paid`, `processing`, `shipped`, `delivered` y `can
 - `POST /api/issues` - requiere token y rol admin.
 
 Los detalles de cuerpos, headers, respuestas y pruebas están en [POSTMAN.md](POSTMAN.md).
+
+## Deploy en Vercel
+
+Se crean dos proyectos Vercel desde el mismo repositorio:
+
+### Frontend
+
+- `Root Directory`: raíz del repositorio.
+- `Build Command`: `npm run build`.
+- `Output Directory`: `dist`.
+- Variable: `VITE_BASE_URL=https://TU-API.vercel.app/api`.
+
+### API
+
+- `Root Directory`: `backend`.
+- Vercel detecta `backend/vercel.json` y usa `api/index.ts` como función serverless.
+- Agregar las variables de `backend/.env.example` en Vercel.
+- Configurar `CLIENT_URL` con la URL pública del frontend.
+
+Probar la API con `https://TU-API.vercel.app/health` y luego cambiar `baseUrl` en el entorno de Postman por esa URL.
+
+No subir archivos `.env` ni credenciales al repositorio.
 
 W-Tech es una marca y un proyecto original con identidad propia.
