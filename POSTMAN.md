@@ -95,4 +95,4 @@ Estados válidos: `pending`, `paid`, `processing`, `shipped`, `delivered` y `can
 
 ## Seguridad
 
-No compartir ni subir `.env`, contraseñas, `MONGO_URI`, `JWT_SECRET` o `EMAIL_PASS`. Para el deploy, configurar las variables en Render/Railway y usar la URL HTTPS pública como `baseUrl`.
+No compartir ni subir `.env`, contraseñas, `MONGO_URI`, `JWT_SECRET` o `EMAIL_PASS`. Para el deploy, configurar las variables en el servicio elegido y usar la URL HTTPS pública como `baseUrl`.
