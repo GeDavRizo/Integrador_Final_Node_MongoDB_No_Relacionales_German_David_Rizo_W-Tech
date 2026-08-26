@@ -1,7 +1,6 @@
 // Este archivo contiene los controladores para consultar y crear ordenes de W-Tech.
 
 import { Request, Response } from "express";
-import fs from "node:fs";
 import path from "node:path";
 
 import {
@@ -35,17 +34,8 @@ const escapeHtml = (value: unknown): string =>
 const formatAmount = (value: number) => `${Number(value || 0).toFixed(2)} eTH`;
 
 const buildOrderEmail = (order: any, greeting: string) => {
-  const logoCid = "wtech-logo@w-tech";
   const attachments: Array<Record<string, unknown>> = [];
-  const logoPath = path.resolve(process.cwd(), "assets/wtech-logo.svg");
-
-  if (fs.existsSync(logoPath)) {
-    attachments.push({
-      filename: "wtech-logo.svg",
-      path: logoPath,
-      cid: logoCid,
-    });
-  }
+  const clientUrl = process.env.CLIENT_URL?.trim().replace(/\/$/, "");
   const purchaseDate = new Date(order.createdAt || Date.now());
   const date = purchaseDate.toLocaleDateString("es-AR", {
     day: "2-digit",
@@ -61,22 +51,13 @@ const buildOrderEmail = (order: any, greeting: string) => {
   const products = order.items
     .map((item: any) => {
       const imageName = item.image ? path.basename(item.image) : "";
-      const imagePath = imageName
-        ? path.resolve(process.cwd(), "../public/assets/img", imageName)
-        : "";
-      const imageCid = `product-${String(item.productId || item.name).replace(/[^a-z0-9]/gi, "-")}-${attachments.length}@w-tech`;
-      const hasLocalImage = imagePath && fs.existsSync(imagePath);
+      const imageUrl =
+        imageName && clientUrl
+          ? `${clientUrl}/assets/img/${encodeURIComponent(imageName)}`
+          : "";
 
-      if (hasLocalImage) {
-        attachments.push({
-          filename: imageName,
-          path: imagePath,
-          cid: imageCid,
-        });
-      }
-
-      const image = hasLocalImage
-        ? `<img src="cid:${imageCid}" alt="${escapeHtml(item.name)}" width="96" style="display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;" />`
+      const image = imageUrl
+        ? `<img src="${imageUrl}" alt="${escapeHtml(item.name)}" width="96" style="display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;" />`
         : `<div style="width:96px;height:96px;background:#eef0f5;border-radius:8px;text-align:center;padding-top:38px;box-sizing:border-box;color:#667085;">W-Tech</div>`;
 
       return `<tr>
@@ -95,7 +76,7 @@ const buildOrderEmail = (order: any, greeting: string) => {
     <div style="max-width:680px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
       <div style="background:#090914;padding:22px 28px;color:#ffffff;">
         <table role="presentation" style="border-collapse:collapse;"><tr>
-          <td style="width:54px;height:54px;vertical-align:middle;"><img src="cid:${logoCid}" alt="W-Tech" width="54" height="54" style="display:block;width:54px;height:54px;" /></td>
+          <td style="width:54px;height:54px;vertical-align:middle;font-size:24px;font-weight:800;color:#a99cff;">W</td>
           <td style="padding-left:12px;vertical-align:middle;">
             <div style="font-size:24px;font-weight:800;letter-spacing:.5px;">W-TECH</div>
             <div style="margin-top:5px;color:#bcb5ee;font-size:13px;">Detalle de compra</div>
