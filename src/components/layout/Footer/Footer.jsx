@@ -57,7 +57,10 @@ function Footer() {
           <div className="footer-bottom">
             <p>© 2026 W-Tech. Todos los derechos reservados.</p>
             <p className="footer-credit">Hecho con ❤️ por GeDav Full Stack</p>
-            <p>Proyecto Integrador III — REACT — NUCBA Fullstack</p>
+            <p>
+              Proyecto Integrador Final — <NODE-MongoDB></NODE-MongoDB> — NUCBA
+              Fullstack
+            </p>
           </div>
         </div>
       </footer>{" "}
