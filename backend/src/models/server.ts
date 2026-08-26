@@ -32,9 +32,11 @@ export class Server {
   }
 
   middlewares(): void {
+    const clientUrl = process.env.CLIENT_URL?.trim().replace(/\/$/, "");
+
     this.app.use(
       cors({
-        origin: process.env.CLIENT_URL || "*",
+        origin: clientUrl || "*",
         credentials: true,
       }),
     );
