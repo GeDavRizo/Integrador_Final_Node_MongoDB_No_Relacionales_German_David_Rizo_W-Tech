@@ -58,7 +58,7 @@ function Footer() {
             <p>© 2026 W-Tech. Todos los derechos reservados.</p>
             <p className="footer-credit">Hecho con ❤️ por GeDav Full Stack</p>
             <p>
-              Proyecto Integrador Final — <NODE-MongoDB></NODE-MongoDB> — NUCBA
+              Proyecto Integrador Final — NODE-MongoDB NODE-MongoDB — NUCBA
               Fullstack
             </p>
           </div>
