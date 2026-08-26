@@ -93,6 +93,8 @@ Estados válidos: `pending`, `paid`, `processing`, `shipped`, `delivered` y `can
 - ID inexistente: `404`.
 - API sin conexión a MongoDB: error `500`.
 
+La creación de una orden responde cuando se guarda en MongoDB. El envío de correos se procesa aparte y no bloquea la respuesta de la API.
+
 ## Seguridad
 
 No compartir ni subir `.env`, contraseñas, `MONGO_URI`, `JWT_SECRET` o `EMAIL_PASS`. Para el deploy, configurar las variables en el servicio elegido y usar la URL HTTPS pública como `baseUrl`.

@@ -18,6 +18,7 @@ El repositorio contiene el frontend en la raíz y la API REST dentro de `backend
 - CRUD de productos y categorías.
 - Carrito local para visitantes y sincronizado con MongoDB para usuarios autenticados.
 - Creación y consulta de órdenes.
+- Confirmación de órdenes sin bloquear la respuesta si el correo tarda o falla.
 - Administración de usuarios y órdenes.
 - Contacto e incidencias con validaciones.
 - Envío de correos mediante Gmail.

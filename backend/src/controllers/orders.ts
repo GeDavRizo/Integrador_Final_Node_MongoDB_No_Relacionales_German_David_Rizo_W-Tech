@@ -186,30 +186,42 @@ export const ordersController = {
       order,
       `Hola ${escapeHtml(order.shippingDetails.name)}, recibimos tu pedido correctamente.`,
     );
-    await sendMail(
-      customerEmailAddress,
-      subject,
-      customerEmailContent.html,
-      customerEmailContent.attachments,
-    );
+    res.status(201).json({
+      ok: true,
+      message: "Pedido creado correctamente",
+      data: order,
+    });
+
+    const emailJobs = [
+      sendMail(
+        customerEmailAddress,
+        subject,
+        customerEmailContent.html,
+        customerEmailContent.attachments,
+      ),
+    ];
 
     if (adminEmail) {
       const adminEmailContent = buildOrderEmail(
         order,
         `Se recibió una nueva orden de ${escapeHtml(order.shippingDetails.name)} (${escapeHtml(customerEmailAddress)}).`,
       );
-      await sendMail(
-        adminEmail,
-        `Nueva orden ${order.orderNumber || "W-Tech"}`,
-        adminEmailContent.html,
-        adminEmailContent.attachments,
+      emailJobs.push(
+        sendMail(
+          adminEmail,
+          `Nueva orden ${order.orderNumber || "W-Tech"}`,
+          adminEmailContent.html,
+          adminEmailContent.attachments,
+        ),
       );
     }
 
-    res.status(201).json({
-      ok: true,
-      message: "Pedido creado correctamente",
-      data: order,
+    void Promise.allSettled(emailJobs).then((results) => {
+      results
+        .filter((result) => result.status === "rejected")
+        .forEach((result) => {
+          console.error("No se pudo enviar un correo de orden:", result.reason);
+        });
     });
   },
 
