@@ -13,6 +13,7 @@ import {
 } from "../services/orders";
 import { sendMail } from "../mailer/mailer";
 import { OrderStatus } from "../models/Order";
+import { waitUntil } from "@vercel/functions";
 
 const orderStatuses: OrderStatus[] = [
   "pending",
@@ -216,13 +217,18 @@ export const ordersController = {
       );
     }
 
-    void Promise.allSettled(emailJobs).then((results) => {
-      results
-        .filter((result) => result.status === "rejected")
-        .forEach((result) => {
-          console.error("No se pudo enviar un correo de orden:", result.reason);
-        });
-    });
+    waitUntil(
+      Promise.allSettled(emailJobs).then((results) => {
+        results
+          .filter((result) => result.status === "rejected")
+          .forEach((result) => {
+            console.error(
+              "No se pudo enviar un correo de orden:",
+              result.reason,
+            );
+          });
+      }),
+    );
   },
 
   updateStatus: async (req: Request, res: Response) => {
