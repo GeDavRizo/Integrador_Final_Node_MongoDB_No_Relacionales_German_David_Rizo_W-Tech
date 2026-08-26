@@ -36,13 +36,16 @@ const formatAmount = (value: number) => `${Number(value || 0).toFixed(2)} eTH`;
 
 const buildOrderEmail = (order: any, greeting: string) => {
   const logoCid = "wtech-logo@w-tech";
-  const attachments: Array<Record<string, unknown>> = [
-    {
+  const attachments: Array<Record<string, unknown>> = [];
+  const logoPath = path.resolve(process.cwd(), "assets/wtech-logo.svg");
+
+  if (fs.existsSync(logoPath)) {
+    attachments.push({
       filename: "wtech-logo.svg",
-      path: path.resolve(process.cwd(), "assets/wtech-logo.svg"),
+      path: logoPath,
       cid: logoCid,
-    },
-  ];
+    });
+  }
   const purchaseDate = new Date(order.createdAt || Date.now());
   const date = purchaseDate.toLocaleDateString("es-AR", {
     day: "2-digit",
@@ -187,6 +190,11 @@ export const ordersController = {
       order,
       `Hola ${escapeHtml(order.shippingDetails.name)}, recibimos tu pedido correctamente.`,
     );
+    console.log("Preparando emails de orden:", {
+      customer: customerEmailAddress,
+      admin: adminEmail || "no configurado",
+      attachments: customerEmailContent.attachments.length,
+    });
     res.status(201).json({
       ok: true,
       message: "Pedido creado correctamente",
@@ -219,14 +227,19 @@ export const ordersController = {
 
     waitUntil(
       Promise.allSettled(emailJobs).then((results) => {
-        results
-          .filter((result) => result.status === "rejected")
-          .forEach((result) => {
-            console.error(
-              "No se pudo enviar un correo de orden:",
-              result.reason,
+        results.forEach((result, index) => {
+          if (result.status === "fulfilled") {
+            console.log(
+              `Email de orden ${index === 0 ? "al cliente" : "al administrador"} enviado`,
             );
+            return;
+          }
+
+          console.error("No se pudo enviar un correo de orden:", {
+            recipient: index === 0 ? customerEmailAddress : adminEmail,
+            error: result.reason,
           });
+        });
       }),
     );
   },
