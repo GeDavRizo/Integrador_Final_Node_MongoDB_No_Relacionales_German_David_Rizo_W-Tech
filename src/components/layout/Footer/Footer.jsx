@@ -56,7 +56,15 @@ function Footer() {
 
           <div className="footer-bottom">
             <p>© 2026 W-Tech. Todos los derechos reservados.</p>
-            <p className="footer-credit">Hecho con ❤️ por GeDav Full Stack</p>
+            <p className="footer-credit">
+              <a
+                href="https://gedavfullstackdeveloper.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Hecho con ❤️ por GeDav Full Stack
+              </a>
+            </p>
             <p>Proyecto Integrador Final — NODE-MongoDB — NUCBA Fullstack</p>
           </div>
         </div>
